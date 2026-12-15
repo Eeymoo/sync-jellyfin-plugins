@@ -10,14 +10,18 @@ const { BAIDU_TRANSLATE_APPID, BAIDU_TRANSLATE_SECRET } = process.env;
  * 百度翻译API客户端
  */
 class BaiduTranslator {
-    constructor(appid, secret) {
+    constructor(appid, secret, { unchangedKeys = [], force = false, client = axios } = {}) {
         this.appid = appid;
         this.secret = secret;
+        this.client = client;
         this.apiUrl = 'https://fanyi-api.baidu.com/api/trans/vip/translate';
         
         // 翻译缓存，避免重复翻译相同内容
         this.translationCache = new Map();
-        this.loadCache();
+        // 单份原文无法表明翻译是否成功。只保留本轮仍在使用的同文翻译键。
+        this.previousUnchangedKeys = new Set(!force && Array.isArray(unchangedKeys) ? unchangedKeys : []);
+        this.unchangedKeys = new Set();
+        if (!force) this.loadCache();
     }
 
     /**
@@ -85,12 +89,19 @@ class BaiduTranslator {
         const textHash = crypto.MD5(text.trim()).toString();
         const cacheKey = `${textHash}|${from}|${to}`;
         
-        if (this.translationCache.has(cacheKey)) {
+        if (this.previousUnchangedKeys.has(cacheKey)) {
+            this.unchangedKeys.add(cacheKey);
+            return text;
+        }
+        const cached = this.translationCache.get(cacheKey);
+        if (typeof cached === 'string' && cached.trim()) {
             console.log(`  📋 Using cached translation for text hash: ${textHash.substring(0, 8)}...`);
-            return this.translationCache.get(cacheKey);
+            if (cached.trim() === text.trim()) this.unchangedKeys.add(cacheKey);
+            return cached;
         }
 
         // 检查文本是否过长（百度翻译API限制）
+        const original = text;
         if (text.length > 6000) {
             console.warn(`  ⚠️ Text too long (${text.length} chars), truncating to 6000 chars`);
             text = text.substring(0, 6000);
@@ -112,7 +123,7 @@ class BaiduTranslator {
             console.log(`  🌐 Translating text (${text.length} chars): ${text.substring(0, 50)}...`);
 
             // 使用 POST 请求，避免长文本导致 URL 超限
-            const response = await axios.post(this.apiUrl, params, {
+            const response = await this.client.post(this.apiUrl, params, {
                 timeout: 10000,
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
             });
@@ -123,6 +134,8 @@ class BaiduTranslator {
 
             // 百度 API 会按行拆分 trans_result，需要拼接所有结果
             const translatedText = response.data.trans_result.map(r => r.dst).join('\n');
+            if (!translatedText.trim()) throw new Error('Empty translation result');
+            if (translatedText.trim() === original.trim()) this.unchangedKeys.add(cacheKey);
             
             // 缓存翻译结果 - 使用哈希键
             this.translationCache.set(cacheKey, translatedText);
@@ -134,7 +147,7 @@ class BaiduTranslator {
             return translatedText;
         } catch (error) {
             console.error(`  ❌ Translation failed for "${text.substring(0, 50)}...":`, error.message);
-            return text; // 翻译失败时返回原文
+            return original; // 失败不写入缓存，后续同步可重试
         }
     }
 

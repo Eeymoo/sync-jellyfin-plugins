@@ -13,6 +13,7 @@ const testFiles = [
     'config.test.js', 
     'version-logic.test.js',
     'duplicate-prevention.test.js',
+    'plugin-manifest.test.js',
     'translation.test.js'
 ];
 
