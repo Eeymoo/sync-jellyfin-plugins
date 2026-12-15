@@ -53,15 +53,22 @@
     "name": "IntroSkipper's Repo",
     "repositoryUrl": "https://manifest.intro-skipper.org/manifest.json",
     "tags": ["intro-skipper", "automation", "third-party", "official-community"],
+    "defaultVersion": "12.0",
     "versions": {
-      "10.10.7": {
-        "title": "最新版本 (Jellyfin 10.10.7)",
-        "description": "适用于 Jellyfin 10.10.7 的 IntroSkipper 插件"
+      "12.0": {
+        "title": "Jellyfin 12.x（默认）",
+        "description": "12.x 系列共用此地址，Jellyfin 会根据服务器版本选择兼容的插件。",
+        "userAgentVersion": "12.0.0",
+        "keepLatestPerAbi": true
       },
       "10.11": {
-        "title": "预览版本 (Jellyfin 10.11+)",
-        "description": "适用于 Jellyfin 10.11+ 的 IntroSkipper 插件，包含性能优化和新功能",
+        "title": "Jellyfin 10.11.x",
+        "description": "适用于仍在使用 Jellyfin 10.11.x 的服务器。",
         "userAgentVersion": "10.11.0"
+      },
+      "10.10.7": {
+        "title": "Jellyfin 10.10.7",
+        "description": "适用于仍在使用 Jellyfin 10.10.7 的服务器。"
       }
     }
   },

@@ -156,4 +156,40 @@ function shouldTranslateText(text) {
     return true;
 }
 
-module.exports = { translateProjectData };
+function buildVersionLinks(item, baseUrl) {
+    const versions = Object.keys(item.versions);
+    const defaultVersion = item.defaultVersion ?? versions[0];
+    if (!versions.includes(defaultVersion)) {
+        throw new Error(`${item.name} 未配置默认版本 ${defaultVersion} 的镜像`);
+    }
+    const versionUrls = {};
+    for (const version of versions) {
+        const { title, description, userAgentVersion } = item.versions[version];
+        versionUrls[version] = {
+            translated: `${baseUrl}/manifest-${version}.json`,
+            original: `${baseUrl}/manifest-original-${version}.json`,
+            title,
+            description,
+            userAgentVersion: userAgentVersion || version,
+        };
+    }
+    return {
+        repositoryUrl: versionUrls[defaultVersion].translated,
+        originalRepositoryUrl: versionUrls[defaultVersion].original,
+        versionUrls,
+    };
+}
+
+// 同一清单覆盖多个 Jellyfin 版本时，避免较旧服务器的兼容包被挤出最近五版。
+function selectPluginVersions(versions, keepLatestPerAbi = false) {
+    const sorted = [...versions].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    if (!keepLatestPerAbi) return sorted.slice(0, 5);
+    const seen = new Set();
+    return sorted.filter(({ targetAbi }, index) => {
+        const keep = index < 5 || (targetAbi && !seen.has(targetAbi));
+        seen.add(targetAbi);
+        return keep;
+    });
+}
+
+module.exports = { translateProjectData, buildVersionLinks, selectPluginVersions };

@@ -1,7 +1,32 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { BaiduTranslator } = require('../scripts/translator');
-const { translateProjectData } = require('../scripts/plugin-manifest');
+const { translateProjectData, buildVersionLinks, selectPluginVersions } = require('../scripts/plugin-manifest');
+const intro = require('../original-manifest-list.json').find(repo => repo.tags.includes('intro-skipper'));
+
+test('IntroSkipper 默认使用 12.x，三个版本各有独立的原始和翻译镜像', () => {
+    const base = 'https://mirror.example/plugins/IntroSkippers_Repo';
+    const links = buildVersionLinks(intro, base);
+    assert.equal(links.repositoryUrl, base + '/manifest-12.0.json');
+    assert.equal(links.originalRepositoryUrl, base + '/manifest-original-12.0.json');
+    for (const [version, ua] of [['12.0', '12.0.0'], ['10.11', '10.11.0'], ['10.10.7', '10.10.7']]) {
+        assert.equal(links.versionUrls[version].userAgentVersion, ua);
+        assert.equal(links.versionUrls[version].translated, base + '/manifest-' + version + '.json');
+        assert.equal(links.versionUrls[version].original, base + '/manifest-original-' + version + '.json');
+    }
+    const changed = buildVersionLinks({ ...intro, defaultVersion: '10.11' }, base);
+    assert.equal(changed.repositoryUrl, links.versionUrls['10.11'].translated);
+    assert.throws(() => buildVersionLinks({ ...intro, defaultVersion: 'missing' }, base), /未配置默认版本/);
+});
+
+test('12.x 保留最近五版之外每种目标 ABI 的最新兼容包', () => {
+    const releases = ['12.0', '12.0', '12.1', ...Array(6).fill('12.4')].map((targetAbi, timestamp) => ({
+        targetAbi, timestamp,
+    }));
+    const selected = selectPluginVersions(releases, intro.versions['12.0'].keepLatestPerAbi);
+    assert.deepEqual(selected.map(v => v.timestamp), [8, 7, 6, 5, 4, 2, 1]);
+    assert.deepEqual(selectPluginVersions(releases).map(v => v.timestamp), [8, 7, 6, 5, 4]);
+});
 
 test('跳过历史清单中的异常版本列表，仍复用有效的说明和更新日志', async () => {
     const previous = [

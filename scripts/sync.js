@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import OSS from 'ali-oss';
 import cliProgress from 'cli-progress';
 import { BaiduTranslator } from './translator.js';
-import { translateProjectData } from './plugin-manifest.js';
+import { translateProjectData, buildVersionLinks, selectPluginVersions } from './plugin-manifest.js';
 
 const { OSS_ACCESS_KEY_ID, OSS_ACCESS_KEY_SECRET, OSS_ENDPOINT, OSS_BUCKET_NAME } = process.env;
 
@@ -209,36 +209,23 @@ async function processManifestItem(item, existingItem = null) {
 
     // 封装一次真正的处理尝试
     const attemptProcess = async () => {
-        let manifestsByVersion = {};
+        const manifestsByVersion = {};
+        const baseUrl = `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}`;
+        const versionLinks = hasVersionConfig ? buildVersionLinks(item, baseUrl) : null;
 
         if (hasVersionConfig) {
             for (const version of versions) {
-                const versionInfo = supportedVersions[version];
-                // 支持通过 userAgentVersion 指定请求上游时使用的版本号
-                // 某些仓库（如 IntroSkipper）要求 User-Agent 携带完整的 x.y.z 版本号
-                const uaVersion = versionInfo.userAgentVersion || version;
+                const uaVersion = versionLinks.versionUrls[version].userAgentVersion;
                 const headers = { 'User-Agent': `Jellyfin-Server/${uaVersion}` };
-                try {
-                    const response = await fetch(item.repositoryUrl, { headers });
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                    const text = await response.text();
-                    if (!text || !text.trim()) {
-                        throw new Error(`上游返回空内容（可能 User-Agent 版本号 ${uaVersion} 不被支持）`);
-                    }
-                    manifestsByVersion[version] = JSON.parse(text);
-                    console.log(`[${item.name}] 成功获取 Jellyfin ${version} 版本的 manifest (UA: ${uaVersion})`);
-                } catch (error) {
-                    console.warn(`[${item.name}] 获取 Jellyfin ${version} manifest 失败: ${error.message}`);
-                    // 某个版本失败时使用默认请求兜底
-                    const response = await fetch(item.repositoryUrl);
-                    if (!response.ok) throw new Error(`默认请求也失败 HTTP ${response.status}`);
-                    const fallbackText = await response.text();
-                    if (!fallbackText || !fallbackText.trim()) {
-                        throw new Error(`默认请求返回空内容`);
-                    }
-                    manifestsByVersion[version] = JSON.parse(fallbackText);
-                    console.log(`[${item.name}] 使用默认请求获取 Jellyfin ${version} 的 manifest`);
+                // 上游按 UA 分发清单，不能把无版本请求的结果写入指定版本。
+                const response = await fetch(item.repositoryUrl, { headers });
+                if (!response.ok) throw new Error(`Jellyfin ${version} manifest HTTP ${response.status}`);
+                const projects = await response.json();
+                if (!Array.isArray(projects) || !projects.length) {
+                    throw new Error(`Jellyfin ${version} 的 manifest 无效或为空`);
                 }
+                manifestsByVersion[version] = projects;
+                console.log(`[${item.name}] 成功获取 Jellyfin ${version} 版本的 manifest (UA: ${uaVersion})`);
             }
         } else {
             console.log(`[${item.name}] 没有版本配置，使用原始方式获取 manifest`);
@@ -268,10 +255,7 @@ async function processManifestItem(item, existingItem = null) {
             const resultProjects = [];
 
             for (const project of projects) {
-                const recentVersions = (project.versions || [])
-                    .slice()
-                    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-                    .slice(0, 5);
+                const recentVersions = selectPluginVersions(project.versions || [], supportedVersions[version]?.keepLatestPerAbi);
                 const resultVersions = [];
 
                 for (const projectVersion of recentVersions) {
@@ -414,21 +398,8 @@ async function processManifestItem(item, existingItem = null) {
         }
 
         // 设置 result 的 URL 信息
-        if (hasVersionConfig) {
-            const defaultVersion = versions.includes('10.11') ? '10.11' : versions[0];
-            result.repositoryUrl = `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}/manifest-${defaultVersion}.json`;
-            result.originalRepositoryUrl = `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}/manifest-original-${defaultVersion}.json`;
-
-            result.versionUrls = {};
-            for (const version of versions) {
-                const versionInfo = supportedVersions[version];
-                result.versionUrls[version] = {
-                    translated: `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}/manifest-${version}.json`,
-                    original: `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}/manifest-original-${version}.json`,
-                    title: versionInfo.title,
-                    description: versionInfo.description,
-                };
-            }
+        if (versionLinks) {
+            Object.assign(result, versionLinks);
         } else {
             result.repositoryUrl = `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}/manifest.json`;
             result.originalRepositoryUrl = `https://${OSS_BUCKET_NAME}.${OSS_ENDPOINT}.aliyuncs.com/plugins/${itemName}/manifest-original.json`;
@@ -634,8 +605,11 @@ function replaceFileContentSync(templateFilePath, filePath, oldContent, newConte
     const absolutePath = path.resolve(filePath);
 
     try {
-        const data = fs.readFileSync(absoluteTemplatePath, 'utf8');
-        const updatedContent = data.replace(oldContent, newContent);
+        const data = fs.readFileSync(absoluteTemplatePath, 'utf8').replace(/\r\n/g, '\n');
+        if (!data.includes(oldContent)) {
+            throw new Error(`模板 ${templateFilePath} 缺少仓库列表占位符`);
+        }
+        const updatedContent = data.replace(oldContent, () => newContent);
         fs.writeFileSync(absolutePath, updatedContent, 'utf8');
         console.log('The file content has been successfully updated!');
     } catch (err) {

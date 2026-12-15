@@ -79,40 +79,15 @@
               />
             </div>
             <div class="version-url">
-              <label class="url-label">镜像地址:</label>
+              <label class="url-label">原始镜像地址:</label>
               <input
-                :value="repositoryUrl || originalUrl"
+                :value="urls.original"
                 readonly
                 class="url-input clickable"
-                @click="copyToClipboard(repositoryUrl || originalUrl)"
+                @click="copyToClipboard(urls.original)"
                 title="点击复制地址"
               />
             </div>
-            <details class="collapsible-section">
-              <summary class="collapsible-title">更多地址选项</summary>
-              <div class="collapsible-content">
-                <div class="version-url">
-                  <label class="url-label">原始镜像地址:</label>
-                  <input
-                    :value="urls.original"
-                    readonly
-                    class="url-input clickable"
-                    @click="copyToClipboard(urls.original)"
-                    title="点击复制地址"
-                  />
-                </div>
-                <div class="version-url">
-                  <label class="url-label">原始仓库地址:</label>
-                  <input
-                    :value="originalUrl"
-                    readonly
-                    class="url-input clickable"
-                    @click="copyToClipboard(originalUrl)"
-                    title="点击复制地址"
-                  />
-                </div>
-              </div>
-            </details>
           </div>
         </div>
       </div>
@@ -587,39 +562,6 @@ const calculateSuccessRate = (history) => {
   font-weight: 500;
 }
 
-.collapsible-section {
-  margin-top: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.collapsible-title {
-  padding: 8px 12px;
-  background: #f8f9fa;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 500;
-  color: #6c757d;
-  border: none;
-  outline: none;
-  user-select: none;
-  transition: background-color 0.2s ease;
-}
-
-.collapsible-title:hover {
-  background: #e9ecef;
-}
-
-.collapsible-content {
-  padding: 10px;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 @media (max-width: 768px) {
   .version-header {
     flex-direction: column;
@@ -723,21 +665,4 @@ const calculateSuccessRate = (history) => {
   background: #4a5568;
 }
 
-.dark .collapsible-section {
-  border-color: #4a5568;
-}
-
-.dark .collapsible-title {
-  background: #4a5568;
-  color: #e2e8f0;
-}
-
-.dark .collapsible-title:hover {
-  background: #718096;
-}
-
-.dark .collapsible-content {
-  background: #2d3748;
-  border-top-color: #4a5568;
-}
 </style>

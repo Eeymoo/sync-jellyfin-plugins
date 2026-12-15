@@ -51,7 +51,7 @@
                 <strong>{{ urls.title || `Jellyfin ${version}` }}</strong>
                 <span class="version-desc">{{ urls.description }}</span>
               </div>
-              <code class="curl-example">curl -A "Jellyfin-Server/{{ version }}" {{ originalUrl }} -L</code>
+              <code class="curl-example">curl -A "Jellyfin-Server/{{ urls.userAgentVersion || version }}" {{ originalUrl }} -L</code>
             </div>
             <div class="version-links">
               <div class="version-link">
