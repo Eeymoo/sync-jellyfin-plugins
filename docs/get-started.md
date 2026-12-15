@@ -88,15 +88,6 @@
   versionUrls="{}"
 />
 <RepoItem
-  name="k-matti's Repo"
-  originalUrl="https://raw.githubusercontent.com/k-matti/jellyfin-plugin-repository/master/manifest.json"
-  repositoryUrl="https://raw.githubusercontent.com/k-matti/jellyfin-plugin-repository/master/manifest.json"
-  timestamp="2026-12-15T17:12:20.680Z"
-  status="error"
-  :successRate="0"
-  versionUrls="{}"
-/>
-<RepoItem
   name="LinFor's Repo"
   originalUrl="https://raw.githubusercontent.com/LinFor/jellyfin-plugin-kinopoisk/master/dist/manifest.json"
   repositoryUrl="https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/LinFors_Repo/manifest.json"
