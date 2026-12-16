@@ -3,7 +3,7 @@
     "name": "Jellyfin",
     "originalUrl": "https://repo.jellyfin.org/files/plugin/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/Jellyfin/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.710Z",
+    "timestamp": "2026-12-16T00:03:29.206Z",
     "status": "success",
     "tags": [
       "official",
@@ -11,7 +11,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.710Z",
+        "timestamp": "2026-12-16T00:03:29.206Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.902Z",
         "status": "success",
         "error": null
       },
@@ -304,11 +309,6 @@
         "timestamp": "2026-11-30T14:57:28.878Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.284Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -319,7 +319,7 @@
     "name": "Jellyfin Unstable",
     "originalUrl": "https://repo.jellyfin.org/files/plugin-unstable/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/Jellyfin_Unstable/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "official",
@@ -328,7 +328,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.903Z",
         "status": "success",
         "error": null
       },
@@ -621,11 +626,6 @@
         "timestamp": "2026-11-30T14:57:28.879Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.285Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -636,7 +636,7 @@
     "name": "Ani-Sync Repo",
     "originalUrl": "https://raw.githubusercontent.com/vosmiic/jellyfin-ani-sync/master/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/AniSync_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "anime",
@@ -647,7 +647,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -940,11 +945,6 @@
         "timestamp": "2026-11-30T14:57:28.879Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.285Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -955,7 +955,7 @@
     "name": "dkanada's Repo",
     "originalUrl": "https://raw.githubusercontent.com/dkanada/jellyfin-plugin-intros/master/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/dkanadas_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "intros",
@@ -965,7 +965,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -1258,11 +1263,6 @@
         "timestamp": "2026-11-30T14:57:28.879Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -1273,7 +1273,7 @@
     "name": "ShokoAnime's Repo",
     "originalUrl": "https://raw.githubusercontent.com/ShokoAnime/Shokofin/metadata/stable/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/ShokoAnimes_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "anime",
@@ -1284,7 +1284,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -1577,11 +1582,6 @@
         "timestamp": "2026-11-30T14:57:28.880Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -1592,7 +1592,7 @@
     "name": "TubeArchivist's Repo",
     "originalUrl": "https://raw.githubusercontent.com/tubearchivist/tubearchivist-jf-plugin/master/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/TubeArchivists_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "youtube",
@@ -1603,7 +1603,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -1894,11 +1899,6 @@
       },
       {
         "timestamp": "2026-11-30T14:57:28.880Z",
-        "status": "success",
-        "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
         "status": "success",
         "error": null
       }
@@ -1910,8 +1910,8 @@
   {
     "name": "IntroSkipper's Repo",
     "originalUrl": "https://manifest.intro-skipper.org/manifest.json",
-    "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-10.11.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-12.0.json",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "intro-skipper",
@@ -1921,7 +1921,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -2214,26 +2219,30 @@
         "timestamp": "2026-11-30T14:57:28.880Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
     "versionUrls": {
-      "10.10.7": {
-        "translated": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-10.10.7.json",
-        "original": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-original-10.10.7.json",
-        "title": "最新版本 (Jellyfin 10.10.7)",
-        "description": "适用于 Jellyfin 10.10.7 的 IntroSkipper 插件"
+      "12.0": {
+        "translated": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-12.0.json",
+        "original": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-original-12.0.json",
+        "title": "Jellyfin 12.x（默认）",
+        "description": "12.x 系列共用此地址，Jellyfin 会根据服务器版本选择兼容的插件。",
+        "userAgentVersion": "12.0.0"
       },
       "10.11": {
         "translated": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-10.11.json",
         "original": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-original-10.11.json",
-        "title": "预览版本 (Jellyfin 10.11+)",
-        "description": "适用于 Jellyfin 10.11+ 的 IntroSkipper 插件，包含性能优化和新功能"
+        "title": "Jellyfin 10.11.x",
+        "description": "适用于仍在使用 Jellyfin 10.11.x 的服务器。",
+        "userAgentVersion": "10.11.0"
+      },
+      "10.10.7": {
+        "translated": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-10.10.7.json",
+        "original": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/IntroSkippers_Repo/manifest-original-10.10.7.json",
+        "title": "Jellyfin 10.10.7",
+        "description": "适用于仍在使用 Jellyfin 10.10.7 的服务器。",
+        "userAgentVersion": "10.10.7"
       }
     },
     "lastError": null
@@ -2242,7 +2251,7 @@
     "name": "9p4's Single-Sign-On (SSO) Repo",
     "originalUrl": "https://raw.githubusercontent.com/9p4/jellyfin-plugin-sso/manifest-release/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/9p4s_SingleSignOn_SSO_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "authentication",
@@ -2251,7 +2260,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -2544,11 +2558,6 @@
         "timestamp": "2026-11-30T14:57:28.879Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.285Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -2559,7 +2568,7 @@
     "name": "danieladov's Repo",
     "originalUrl": "https://raw.githubusercontent.com/danieladov/JellyfinPluginManifest/master/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/danieladovs_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "third-party",
@@ -2567,7 +2576,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -2860,11 +2874,6 @@
         "timestamp": "2026-11-30T14:57:28.879Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.285Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -2875,7 +2884,7 @@
     "name": "LinFor's Repo",
     "originalUrl": "https://raw.githubusercontent.com/LinFor/jellyfin-plugin-kinopoisk/master/dist/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/LinFors_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "kinopoisk",
@@ -2885,7 +2894,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -3178,11 +3192,6 @@
         "timestamp": "2026-11-30T14:57:28.880Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 100,
@@ -3193,7 +3202,7 @@
     "name": "LizardByte's Repo",
     "originalUrl": "https://app.lizardbyte.dev/jellyfin-plugin-repo/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/LizardBytes_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.207Z",
     "status": "success",
     "tags": [
       "third-party",
@@ -3202,7 +3211,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.207Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -3495,11 +3509,6 @@
         "timestamp": "2026-11-30T14:57:28.880Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 92,
@@ -3510,7 +3519,7 @@
     "name": "Metashark' Repo",
     "originalUrl": "https://github.com/cxfksword/jellyfin-plugin-metashark/releases/download/manifest/manifest_cn.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/Metashark_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.208Z",
     "status": "success",
     "tags": [
       "metadata",
@@ -3519,7 +3528,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.208Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -3812,11 +3826,6 @@
         "timestamp": "2026-11-30T14:57:28.880Z",
         "status": "success",
         "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
-        "status": "success",
-        "error": null
       }
     ],
     "successRate": 98,
@@ -3827,7 +3836,7 @@
     "name": "AudioMuse-AI's Repo",
     "originalUrl": "https://raw.githubusercontent.com/neptunehub/audiomuse-ai-plugin/master/manifest.json",
     "repositoryUrl": "https://jellyfin-mirror.oss-cn-wuhan-lr.aliyuncs.com/plugins/AudioMuseAIs_Repo/manifest.json",
-    "timestamp": "2026-12-15T17:20:46.711Z",
+    "timestamp": "2026-12-16T00:03:29.208Z",
     "status": "success",
     "tags": [
       "audio",
@@ -3837,7 +3846,12 @@
     ],
     "statusHistory": [
       {
-        "timestamp": "2026-12-15T17:20:46.711Z",
+        "timestamp": "2026-12-16T00:03:29.208Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "timestamp": "2026-12-15T17:30:19.904Z",
         "status": "success",
         "error": null
       },
@@ -4128,11 +4142,6 @@
       },
       {
         "timestamp": "2026-11-30T14:57:28.880Z",
-        "status": "success",
-        "error": null
-      },
-      {
-        "timestamp": "2026-11-30T03:01:00.286Z",
         "status": "success",
         "error": null
       }
